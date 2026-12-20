@@ -25,22 +25,22 @@ MIN_GLARE_AREA = 500       # Ukuran minimal pantulan cahaya (agar noise tidak me
 COOLDOWN_TIME = 2.0        # Waktu istirahat setelah trigger
 
 # --- FISIKA KONVEYOR & SERVO ---
-CONVEYOR_SPEED = 0.054   # m/s, measured on the belt. Commanded delays scale with this.
+CONVEYOR_SPEED = 0.0467  # m/s, belt timed over 1 m; value used in the 1 Feb 2026 session. Commanded delays scale with this.
 OFFSET_METERS = 0.30     
 
 DISTANCES = {
     "Optimal Quality":  0.50,
-    "Severe Defect": 1.00,
+    "Moderate Defect": 1.00,
     "Unprocessed":  1.50,
-    "Moderate Defect":    2.00,
+    "Severe Defect":   2.00,
     "Critical Anomaly": 2.00
 }
 
 SERVO_SIGNALS = {
     "Optimal Quality":  b'1',
-    "Severe Defect": b'2',
+    "Moderate Defect": b'2',
     "Unprocessed":  b'3',
-    "Moderate Defect":    b'4',
+    "Severe Defect":   b'4',
     "Critical Anomaly": b'4'
 }
 
@@ -48,17 +48,19 @@ SERVO_SIGNALS = {
 # The trained weights label their classes in Turkish (see data.yaml); the logic
 # below is written against English names. This table bridges the two.
 #
-# VERIFY THESE FIVE PAIRINGS BEFORE RUNNING ON HARDWARE. A wrong pairing sends a
-# component to the wrong bin silently, which is worse than no detection at all.
+# The pairings below follow the station assignment recorded in the 1 Feb 2026
+# session log: yari iyi -> station B (1.00 m); curuk and cok kotu -> station D
+# (2.00 m). Verify them against your own cell before running it: a wrong pairing
+# sends a component to the wrong bin silently, which is worse than no detection.
 # "kusur" marks a defect region rather than a quality grade and is not a sorting
 # target, so it maps to None.
 # ---------------------------------------------------------------------------
 CLASS_TRANSLATION = {
     "cok iyi":  "Optimal Quality",
-    "cok kotu": "Severe Defect",
+    "cok kotu": "Critical Anomaly",
     "iyi cig":  "Unprocessed",
     "yari iyi": "Moderate Defect",
-    "curuk":    "Critical Anomaly",
+    "curuk":    "Severe Defect",
     "kusur":    None,
 }
 
@@ -77,10 +79,10 @@ def translate(label):
 
 subclass_map = {
     "Optimal Quality": "A",
-    "Severe Defect": "B",
+    "Moderate Defect": "B",
     "Unprocessed": "C",
-    "Moderate Defect": "D",
-    "Critical Anomaly": "D"
+    "Severe Defect": "D",
+    "Critical Anomaly": "F"   # the session log also uses E and G; that split is not reproduced here
 }
 
 # ========================
@@ -205,26 +207,30 @@ try:
             results = model.predict(frame, conf=0.5, verbose=False)
             
             detected_class = None
+            detected_raw = None
             max_conf = 0
             
             if results[0].boxes:
                 for box in results[0].boxes:
                     cls_id = int(box.cls[0])
                     conf = float(box.conf[0])
-                    label = translate(model.names[cls_id])
+                    raw = model.names[cls_id]
+                    label = translate(raw)
                     if label is None: continue
                     
                     if label == "background" or label == "0": continue 
 
                     # Prioritas Cacat
-                    if label in ["Moderate Defect", "Critical Anomaly", "Unprocessed"]:
+                    if label in ["Moderate Defect", "Severe Defect", "Unprocessed"]:
                         detected_class = label
+                        detected_raw = raw
                         max_conf = conf
                         break 
                     
                     if conf > max_conf:
                         max_conf = conf
                         detected_class = label
+                        detected_raw = raw
 
             # JIKA OBJEK VALID DITEMUKAN
             if detected_class and detected_class in subclass_map:
@@ -258,7 +264,7 @@ try:
                         writer = csv.writer(f)
                         writer.writerow([
                             timestamp_str,
-                            detected_class,
+                            detected_raw,   # model class name, as in the session log and the dashboard
                             cumulative_counts[detected_class],
                             kode,
                             sub_class

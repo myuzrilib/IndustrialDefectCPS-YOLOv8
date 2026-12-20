@@ -21,7 +21,7 @@ FILL = '#eef1f4'
 STATIONS = [('A', 0.50), ('B', 1.00), ('C', 1.50), ('D', 2.00)]
 OFFSET = 0.30          # OFFSET_METERS — camera optical centre to the first trigger point
 BELT_LEN = 2.30        # conveyor run, m
-BELT_V = 0.054         # m/s
+BELT_V = 0.0467        # m/s, belt timed over 1 m
 
 
 def dim_h(ax, x0, x1, y, label, tick=0.035, color=DIM, fs=8):
@@ -44,7 +44,7 @@ def station_layout(path):
     ax.add_patch(FancyArrowPatch((0.10, 0.23), (0.52, 0.23),
                                  arrowstyle='-|>', mutation_scale=14,
                                  color=GHOST, lw=1.4))
-    ax.text(0.17, 0.08, f'{BELT_V} m/s', ha='center', va='bottom',
+    ax.text(0.55, 0.23, f'{BELT_V} m/s', ha='left', va='center',
             fontsize=8, color=GHOST)
 
     # camera chamber at the head

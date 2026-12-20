@@ -17,7 +17,7 @@ const int SERVO_PORTS[4] = {0, 1, 2, 3};
 // Variabel Timer
 int servoState[4] = {0, 0, 0, 0};      
 unsigned long servoTimer[4] = {0, 0, 0, 0};
-const long INTERVAL_DORONG = 2000; // Jeda 2 Detik
+const long INTERVAL_DORONG = 5000; // Jeda 5 Detik (value used in the 1 Feb 2026 session)
 
 void setup() {
   Serial.begin(115200);
@@ -72,7 +72,7 @@ void loop() {
     }
   }
 
-  // --- BAGIAN 2: AUTO CLOSE (2 DETIK) ---
+  // --- BAGIAN 2: AUTO CLOSE (INTERVAL_DORONG = 5 DETIK) ---
   unsigned long currentMillis = millis();
   
   for(int i=0; i<4; i++) {
