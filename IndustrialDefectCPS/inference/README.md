@@ -50,8 +50,12 @@ a class that would never be sorted is reported rather than skipped.
 `kusur` maps to `None`: it marks a defect region rather than a quality grade, so it is not
 a sorting target.
 
-> **Verify the five pairings against your own cell before running it.** They were derived
-> from the class names. A wrong pairing sends a component to the wrong bin *without*
+> The pairings follow the station assignment recorded in the 1 Feb 2026 session log:
+> `cok iyi` → A (0.50 m), `yari iyi` → B (1.00 m), `iyi cig` → C (1.50 m), `curuk` and
+> `cok kotu` → D (2.00 m). The `Class` column of `tespiti_log.csv` keeps the model's own
+> class name, as in the session log and as the dashboard expects.
+>
+> **Verify the pairings against your own cell before running it.** A wrong pairing sends a component to the wrong bin *without*
 > raising an error, which is worse than no detection at all.
 
 ## Trigger

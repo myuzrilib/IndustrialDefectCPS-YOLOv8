@@ -31,7 +31,8 @@ beside `inference/final.py`, or point `MODEL_PATH` at it.
 > **Class names.** The checkpoint labels its classes in Turkish, while the sorting logic
 > is written against English labels. `final.py` carries a `CLASS_TRANSLATION` table that
 > bridges the two and raises `KeyError` on any unmapped class, so nothing fails silently.
-> **Verify the five pairings against your own cell before running it** — a wrong pairing
+> The pairings follow the station assignment recorded in the 1 Feb 2026 session log.
+> **Verify them against your own cell before running it** — a wrong pairing
 > sends a component to the wrong bin without raising an error.
 
 ### 3. Firmware
