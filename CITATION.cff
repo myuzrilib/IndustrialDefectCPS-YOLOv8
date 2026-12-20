@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "If you use this hardware or its design files, please cite the HardwareX article."
+message: "If you use this software or its design files, please cite it using the metadata below."
 title: "CPS-Sort: a low-cost, open-source cyber-physical sorting cell for real-time visual quality inspection on commodity hardware"
 abstract: >-
   A conveyor-paced visual quality inspection cell that segments each component
@@ -16,7 +16,8 @@ authors:
     given-names: "Birol"
     affiliation: "Ondokuz Mayıs University"
 type: software
-version: v1.0.0
+version: v1.0.1
+date-released: 2026-12-20
 doi: "10.5281/zenodo.23784509"
 license: MIT
 license-url: "https://github.com/myuzrilib/IndustrialDefectCPS-YOLOv8/blob/main/LICENSE"
@@ -35,3 +36,13 @@ references:
     authors:
       - family-names: "Baharuddin"
         given-names: "Muh Yuzril Ihza"
+  - type: article
+    title: "A Low-Cost, Vision-Sensing-Based Cyber-Physical System for Real-Time Industrial Defect Sorting Using Edge-to-Cloud YOLOv8 Instance Segmentation"
+    doi: "10.20944/preprints202607.1377.v1"
+    year: 2026
+    notes: "Preprint, not peer-reviewed."
+    authors:
+      - family-names: "Baharuddin"
+        given-names: "Muh Yuzril Ihza"
+      - family-names: "Elevli"
+        given-names: "Birol"
