@@ -25,7 +25,7 @@ MIN_GLARE_AREA = 500       # Ukuran minimal pantulan cahaya (agar noise tidak me
 COOLDOWN_TIME = 2.0        # Waktu istirahat setelah trigger
 
 # --- FISIKA KONVEYOR & SERVO ---
-CONVEYOR_SPEED = 0.054   # m/s, measured on the belt. Commanded delays scale with this.
+CONVEYOR_SPEED = 0.0467  # m/s, belt timed over 1 m; value used in the 1 Feb 2026 session. Commanded delays scale with this.
 OFFSET_METERS = 0.30     
 
 DISTANCES = {

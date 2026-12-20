@@ -72,7 +72,7 @@ check it before a run.
 `final.py` declares the physics at the top of the file:
 
 ```python
-CONVEYOR_SPEED = 0.054     # m/s, measured on the belt
+CONVEYOR_SPEED = 0.0467    # m/s, belt timed over 1 m
 OFFSET_METERS  = 0.30      # camera optical centre to the trigger point
 DISTANCES      = { ... }   # station distance per class, in metres
 ```
@@ -103,9 +103,11 @@ exists it will say so rather than render.
 Let the belt reach steady speed before feeding the first component. Sorting success in
 the opening minutes of a session is measurably lower than in steady state.
 
-Keep components destined for the same station at least 5,000 ms apart — that is the
-configured arm hold interval, and a second component arriving inside an open gate will
-follow the first.
+An open arm stays across the product lane for the full 5,000 ms hold, so a component
+bound for a *different* station that reaches an open arm during that interval is deflected
+into the wrong bin. Space components so that none reaches an arm while it is open for
+another component. Components for the *same* station need no extra spacing: a repeated
+command restarts the hold timer and both go into the same bin.
 
 **Safety.** The arms actuate without local warning whenever a command arrives over
 serial. Do not reach into the belt path while `final.py` is running. Stop it before

@@ -16,8 +16,8 @@ python final.py
 |---|---|
 | `MODEL_PATH` | `best.pt` — copy the checkpoint from `../train/best.pt/` beside this script |
 | `SERIAL_PORT` | the port the ESP32 enumerated as (`COM9` as committed) |
-| `CONVEYOR_SPEED` | **0.054 m/s** — measured on the belt, not nominal |
-| `OFFSET_METERS` | 0.30 m, camera optical centre to the trigger point |
+| `CONVEYOR_SPEED` | **0.0467 m/s** — belt timed over 1 m, the value used in the 1 Feb 2026 session |
+| `OFFSET_METERS` | 0.30 m, calibrated empirically on the testbed (see Timing) |
 | `DISTANCES` | station distance per class, in metres |
 | `SERVO_SIGNALS` | the byte sent to the ESP32 per class |
 | `CLASS_TRANSLATION` | model class names to sorting labels |
@@ -30,6 +30,13 @@ to `DISTANCES` and `SERVO_SIGNALS`, not a code change.
 The commanded delay is `(DISTANCES[class] - OFFSET_METERS) / CONVEYOR_SPEED`, measured
 from the detection frame. The arm then holds for 5,000 ms, so the component is deflected
 if it arrives anywhere inside that window.
+
+`OFFSET_METERS` was set by calibration on the testbed, not derived from the geometry.
+With the documented station distances and belt speed, the arm would open about 6.4 s
+before the component reaches the station, longer than the 5 s hold; the cell nevertheless
+sorted 91% of components correctly, which indicates that the blade meets the component
+upstream of the measured station position. On a new conveyor, calibrate the offset by
+observation rather than computing it.
 
 **Measure `CONVEYOR_SPEED` on your own belt.** The delay scales directly with it: at the
 2.00 m station a 15% error is about five seconds, which is the entire gate window.

@@ -13,10 +13,10 @@ log are deposited on Zenodo.
 | Inference host | Acer Swift 1, passively cooled, CPU only — **605 ms** mean acquisition to serial dispatch |
 | Control | ESP32 over USB serial at 115,200 baud → PCA9685 16-channel PWM controller |
 | Actuation | Four MG995 servos at 0.50, 1.00, 1.50 and 2.00 m from the camera |
-| Belt speed | 0.054 m/s |
+| Belt speed | 0.0467 m/s (belt timed over 1 m) |
 | Reporting | Streamlit dashboard reading the event log live |
 | Accuracy | mAP@0.5 **93.8%**, mAP@0.5:0.95 **89.0%** |
-| Sorting success | **91.44%** overall, **95.15%** in steady state, over 327 events |
+| Sorting success | **91.44%** over 327 events (1 Feb 2026 session); **94.3%** after the first 6.7 min, where failures were concentrated |
 
 ## Layout
 
