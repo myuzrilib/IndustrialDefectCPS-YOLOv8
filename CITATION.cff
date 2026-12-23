@@ -4,7 +4,7 @@ title: "CPS-Sort: a low-cost, open-source cyber-physical sorting cell for real-t
 abstract: >-
   A conveyor-paced visual quality inspection cell that segments each component
   with YOLOv8s-seg on a passively cooled laptop CPU and deflects it into one of
-  four bins with servo-driven arms, built for approximately US$1,548 from
+  four bins with servo-driven arms, built for approximately US$1,610 from
   commodity components. This deposit holds the mechanical design files, the
   ESP32 firmware, the host application, the operator dashboard and the training
   script.
@@ -16,8 +16,8 @@ authors:
     given-names: "Birol"
     affiliation: "Ondokuz Mayıs University"
 type: software
-version: v1.0.1
-date-released: 2026-12-20
+version: v1.0.2
+date-released: 2026-12-23
 doi: "10.5281/zenodo.23784509"
 license: MIT
 license-url: "https://github.com/myuzrilib/IndustrialDefectCPS-YOLOv8/blob/main/LICENSE"
@@ -31,7 +31,7 @@ keywords:
   - low-cost automation
 references:
   - type: data
-    title: "Annotated defect dataset and sorting session log"
+    title: "Annotated defect dataset"
     doi: "10.5281/zenodo.19928743"
     authors:
       - family-names: "Baharuddin"

@@ -33,7 +33,8 @@ Servo signal lines go to PCA9685 channels 0–3 **in station order**. See
 `../../hardware/wiring.png` for the full schematic.
 
 Power the servos from a dedicated supply rail sized for four MG995 units under
-simultaneous stall — **not** from the ESP32 regulator. Tie the grounds together. The USB
+simultaneous stall (the demonstration runs used an adjustable 5 A adapter set to 6.2 V on
+the PCA9685 V+ terminal) — **not** from the ESP32 regulator. Tie the grounds together. The USB
 link carries both microcontroller power and the serial command channel.
 
 ## Dependencies
@@ -44,5 +45,5 @@ a zip for offline installation.
 ## The hold interval
 
 `INTERVAL_DORONG` is a software constant, not a mechanical limit — the MG995 is rated at
-0.20 s per 60°. The 5,000 ms value is what gives the cell its tolerance to timing error;
+0.20 s per 60° at 4.8 V and 0.16 s per 60° at 6 V. The 5,000 ms value is what gives the cell its tolerance to timing error;
 reducing it raises the throughput ceiling and narrows the window a component has to hit.

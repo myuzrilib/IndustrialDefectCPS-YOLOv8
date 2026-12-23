@@ -82,7 +82,7 @@ subclass_map = {
     "Moderate Defect": "B",
     "Unprocessed": "C",
     "Severe Defect": "D",
-    "Critical Anomaly": "F"   # the session log also uses E and G; that split is not reproduced here
+    "Critical Anomaly": "F"
 }
 
 # ========================

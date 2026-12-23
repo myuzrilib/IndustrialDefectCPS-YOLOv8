@@ -2,8 +2,8 @@
 
 `data.yaml` — the Ultralytics dataset descriptor used for training.
 
-The images themselves are not in this repository. Full dataset, annotations and the raw
-session log: [10.5281/zenodo.19928743](https://doi.org/10.5281/zenodo.19928743)
+The images themselves are not in this repository. Full dataset and annotations:
+[10.5281/zenodo.19928743](https://doi.org/10.5281/zenodo.19928743)
 
 ## Partitions
 

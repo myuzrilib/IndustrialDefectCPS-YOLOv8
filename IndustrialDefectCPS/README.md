@@ -54,7 +54,8 @@ Bring up the conveyor, the laptop, the operator monitor, the camera and the serv
 adapters, and confirm each is stable before connecting anything.
 
 The servos run from a **dedicated supply rail**, not from the ESP32 regulator: four MG995
-units under simultaneous stall exceed what the board can deliver. Tie the grounds
+units under simultaneous stall exceed what the board can deliver. The demonstration runs
+used an adjustable 5 A adapter set to 6.2 V on the PCA9685 V+ terminal. Tie the grounds
 together.
 
 ### 2. Serial port

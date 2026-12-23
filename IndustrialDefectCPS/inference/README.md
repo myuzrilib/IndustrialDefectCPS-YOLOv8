@@ -68,9 +68,8 @@ anything else.
 ## Output
 
 `tespiti_log.csv` — `Timestamp, Class, Cumulative_Count, Code, Sub_Class`, one row per
-event. The copy committed here is an empty template; the log from the validation session
-is on [Zenodo](https://doi.org/10.5281/zenodo.19928743), and every throughput and
-success-rate figure in the paper is recomputable from it.
+event. The copy committed here is an empty template. The log does not record whether a
+component reached its bin.
 
 `frames/` — annotated inference outputs, written per detection. Create it before the
 first run.
