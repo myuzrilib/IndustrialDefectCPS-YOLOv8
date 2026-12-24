@@ -22,9 +22,10 @@ read them back with `torch.load(path, weights_only=False)["train_metrics"]`.
 
 **How the run-time model was identified.** The host saves the frame that triggered each
 classification, with the predicted class in the file name, and the frame it saves is the
-frame the model saw. On twelve such frames from runs on 29–30 Dec 2025, 22 Jan 2026 and
-2 Feb 2026, the YOLOv8n checkpoint reproduced the recorded class in 12 of 12 cases and the
-YOLOv8s-seg checkpoint in 2 of 12. The later model should therefore not be assumed to
+frame the model saw. On 17 such frames from runs on 29 and 30 Dec 2025, 22 Jan 2026 and
+2 Feb 2026, the YOLOv8n checkpoint reproduced the recorded class in 17 of 17 cases and the
+YOLOv8s-seg checkpoint in 2 of 17 (`runtime_model_check.csv`; prediction at confidence 0.5
+with the class priority of `final.py`). The later model should therefore not be assumed to
 transfer to the cell's camera without retraining or validation on its frames.
 
 ## `yolov8s.py`
