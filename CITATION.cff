@@ -5,7 +5,7 @@ abstract: >-
   A conveyor-paced visual quality inspection cell that classifies each component
   with a YOLOv8n detector on a passively cooled laptop CPU and deflects it into one
   of four bins with servo-driven arms; its sensing, computing and actuation
-  components cost approximately US$610, excluding an existing laboratory conveyor. This deposit holds the mechanical design files, the
+  components cost approximately US$510, excluding an existing laboratory conveyor. This deposit holds the mechanical design files, the
   ESP32 firmware, the host application, the operator dashboard, the YOLOv8n
   checkpoint used in the demonstration runs and a later YOLOv8s-seg checkpoint,
   the annotation split of the run-time model's training data, the latency and

@@ -2,7 +2,7 @@
 
 A conveyor-paced quality-inspection cell that classifies each component with a YOLOv8n
 detector on a passively cooled laptop CPU and deflects it into one of four bins with
-servo-driven arms. The sensing, computing and actuation components cost about **US$610**
+servo-driven arms. The sensing, computing and actuation components cost about **US$510**
 (itemised in the paper); the conveyor was existing laboratory equipment and is not included.
 
 Everything needed to rebuild it is in this repository. The images are on Roboflow Universe
