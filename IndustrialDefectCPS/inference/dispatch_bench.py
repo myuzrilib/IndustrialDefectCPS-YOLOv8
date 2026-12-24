@@ -190,7 +190,7 @@ def run(mode, model, triggers, background, arrivals, fps, glare_s, out_dir, show
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--weights", default=os.path.join(HERE, "..", "train", "best.pt", "best.pt"))
+    ap.add_argument("--weights", default=os.path.join(HERE, "..", "train", "yolov8n_2025-12-22", "best.pt"))
     ap.add_argument("--frames", required=True)
     ap.add_argument("--units", type=int, default=60)
     ap.add_argument("--fps", type=float, default=30.0)

@@ -2,12 +2,14 @@ cff-version: 1.2.0
 message: "If you use this software or its design files, please cite it using the metadata below."
 title: "CPS-Sort: a low-cost, open-source cyber-physical sorting cell for real-time visual quality inspection on commodity hardware"
 abstract: >-
-  A conveyor-paced visual quality inspection cell that segments each component
-  with YOLOv8s-seg on a passively cooled laptop CPU and deflects it into one of
-  four bins with servo-driven arms, built for approximately US$1,610 from
+  A conveyor-paced visual quality inspection cell that classifies each component
+  with a YOLOv8n detector on a passively cooled laptop CPU and deflects it into one
+  of four bins with servo-driven arms, built for approximately US$1,610 from
   commodity components. This deposit holds the mechanical design files, the
-  ESP32 firmware, the host application, the operator dashboard and the training
-  script.
+  ESP32 firmware, the host application, the operator dashboard, the YOLOv8n
+  checkpoint used in the demonstration runs and a later YOLOv8s-seg checkpoint,
+  the annotation split of the run-time model's training data, the latency and
+  dispatch-delay measurements and the Monte Carlo timing simulation.
 authors:
   - family-names: "Baharuddin"
     given-names: "Muh Yuzril Ihza"

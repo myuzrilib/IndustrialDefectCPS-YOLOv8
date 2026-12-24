@@ -53,7 +53,7 @@ SERVO_SIGNALS = {
 # (2.00 m). Verify them against your own cell before running it: a wrong pairing
 # sends a component to the wrong bin silently, which is worse than no detection.
 # "kusur" marks a defect region rather than a quality grade and is not a sorting
-# target, so it maps to None. "0" is an empty placeholder class in the December
+# target, so it maps to None. "0" is a stray label class in the December
 # 2025 YOLOv8n checkpoint used in the demonstration runs; it also maps to None.
 # ---------------------------------------------------------------------------
 CLASS_TRANSLATION = {

@@ -12,13 +12,15 @@ runs.
 | Base model | `yolov8n.pt` | `yolov8s-seg.pt` |
 | Trained | 22 Dec 2025 (Google Colab) | finished 2 May 2026 |
 | Epochs / image size / batch | 50 / 640 / 16 | 150 (best epoch 148) / 640 / 32 |
-| Classes | 7: the six below and an empty placeholder `0` | 6: `cok iyi`, `cok kotu`, `curuk`, `iyi cig`, `kusur`, `yari iyi` |
+| Classes | 7: the six below and a stray label `0` (ignored by the host) | 6: `cok iyi`, `cok kotu`, `curuk`, `iyi cig`, `kusur`, `yari iyi` |
 | Validation, as stored in the checkpoint | box mAP@0.5 90.9%, mAP@0.5:0.95 81.3% (P 86.8%, R 87.8%) | box 93.3% / 88.7%; mask 93.4% / 86.6% |
-| Training data | an earlier export with seven labels; not the version on Zenodo | the dataset on Zenodo (10.5281/zenodo.19928743) |
+| Training data | Roboflow version 7 of the image set, 665 source images split 491 / 110 / 64 (`../data/roboflow_v7/`) | the dataset on Zenodo (10.5281/zenodo.19928743) |
 | Size / SHA-256 | 6.2 MB / `7c18c52e…023d` | 23.9 MB / `28a1b9aa…aa3d` |
 
 The validation figures are the `train_metrics` stored in each checkpoint, so anyone can
 read them back with `torch.load(path, weights_only=False)["train_metrics"]`.
+For the YOLOv8n checkpoint they are likely optimistic: a third of its validation images are
+frames of videos that also supplied training frames (`../data/roboflow_v7/README.md`).
 
 **How the run-time model was identified.** The host saves the frame that triggered each
 classification, with the predicted class in the file name, and the frame it saves is the

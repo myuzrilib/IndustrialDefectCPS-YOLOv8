@@ -67,7 +67,7 @@ def summary(xs):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--weights", default=os.path.join(HERE, "..", "train", "best.pt", "best.pt"))
+    ap.add_argument("--weights", default=os.path.join(HERE, "..", "train", "yolov8n_2025-12-22", "best.pt"))
     ap.add_argument("--frames", required=True, help="folder of camera frames (jpg/png)")
     ap.add_argument("--n", type=int, default=200, help="timed calls (frames are reused in turn)")
     ap.add_argument("--warmup", type=int, default=10, help="untimed calls before timing")
