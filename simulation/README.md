@@ -46,6 +46,7 @@ that reaches the trigger while an inference runs.
 | `sim_A2_hold_S4.csv` | Isolated events at S4: probability vs speed error for `T_hold` = 3, 5, 8 s |
 | `sim_B_offset_speed_S4.csv` | Isolated events at S4, `T_hold` = 5 s: probability over contact offset and speed error |
 | `sim_D_sensitivity.csv` | Headline results (S4 band at P ≥ 0.99; highest feed rate with ≥ 99% sorted correctly for each hold) with each assumption changed in turn (Table 3) |
+| `sim_V_verification.csv` | Check of the code against the closed-form limits of Eq. (3), with scatter, dispatch delay and servo-time variation removed (S1 is limited by the ±30% scan) |
 | `sim_C_streams.csv` | Streams of 300 workpieces, 400 runs per point: fraction sorted correctly vs mean feed interval, with trigger cooldown, hold restarts and interception by upstream blades |
 
 The simulation inherits the assumptions of the timing model and has not been validated
