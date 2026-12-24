@@ -10,6 +10,7 @@
  *   A  isolated workpiece: P(deflection) vs systematic belt-speed error, per station
  *   A2 isolated workpiece at S4: P(deflection) vs speed error for several T_hold
  *   B  isolated workpiece at S4: P(deflection) over (contact offset c, speed error)
+ *   D  sensitivity of the headline results to the assumed distributions
  *   C  workpiece streams: P(correct sorting) vs mean feed interval for several T_hold,
  *      including trigger cooldown, hold restarts and interception by upstream blades
  *
@@ -24,10 +25,12 @@
 static const double V_HAT = 0.0467;   /* m/s, host belt-speed constant      */
 static const double D_OFF = 0.30;     /* m, trigger offset                   */
 static const double D[4] = {0.50, 1.00, 1.50, 2.00}; /* m, station distances */
-static const double DELTA_MAX = 0.65; /* s, upper bound of dispatch delay    */
-static const double TAU_LO = 0.20, TAU_HI = 0.30; /* s, servo travel time    */
-static const double SIGMA_V = 0.01;   /* per-workpiece relative speed scatter */
-static const double R_BALL = 0.035;   /* m, workpiece radius                 */
+static double DELTA_MAX = 0.65; /* s, upper bound of dispatch delay    */
+static double TAU_LO = 0.20, TAU_HI = 0.30; /* s, servo travel time    */
+static double SIGMA_V = 0.01;   /* per-workpiece relative speed scatter */
+static const double R_BALL = 0.035;
+static double MIX[4] = {0.25, 0.25, 0.25, 0.25}; /* station probabilities */
+static double C_OFF = 0.20;   /* m, workpiece radius                 */
 static const double COOLDOWN = 2.0;   /* s, trigger cooldown                 */
 
 /* xoshiro256** */
@@ -88,7 +91,7 @@ static int stream(int n, double mean_iv, double t_hold, double c, int *missed) {
     for (int k = 0; k < n; k++) {
         if (k) { double g = mean_iv + (unif() * 2.0 - 1.0) * fmin(1.0, 0.5 * mean_iv); t += g; }
         t0[k] = t;
-        st[k] = (int)(unif() * 4.0); if (st[k] > 3) st[k] = 3;
+        { double u = unif(), acc = 0; st[k] = 3; for (int q = 0; q < 4; q++) { acc += MIX[q]; if (u < acc) { st[k] = q; break; } } }
         v[k] = V_HAT * (1.0 + SIGMA_V * gauss());
         tau[k] = TAU_LO + (TAU_HI - TAU_LO) * unif();
         det[k] = (t - last) >= COOLDOWN;
@@ -165,6 +168,40 @@ int main(int argc, char **argv) {
         double mi = 1.0 + 0.25 * m; long ok = 0, ms = 0; int R = 400, n = 300;
         for (int r = 0; r < R; r++) { int x; ok += stream(n, mi, TH[h], 0.20, &x); ms += x; }
         fprintf(f, "%.1f,%.2f,%.0f,%.5f,%.5f\n", TH[h], mi, 3600.0 / mi, (double)ok / (R * n), (double)ms / (R * n));
+    }
+    fclose(f);
+    /* D: sensitivity of the headline results to the assumed distributions */
+    snprintf(path, sizeof path, "%s/sim_D_sensitivity.csv", argv[1]); f = fopen(path, "w");
+    fprintf(f, "scenario,S4_lo_pct,S4_hi_pct,S3_lo_pct,S3_hi_pct,rate99_T3,rate99_T5,rate99_T8\n");
+    struct { const char *name; double sig, dmax, tlo, thi, c, mix[4]; } SC[] = {
+        {"baseline",            0.010, 0.65, 0.20, 0.30, 0.20, {.25,.25,.25,.25}},
+        {"speed scatter 0.5%",  0.005, 0.65, 0.20, 0.30, 0.20, {.25,.25,.25,.25}},
+        {"speed scatter 2%",    0.020, 0.65, 0.20, 0.30, 0.20, {.25,.25,.25,.25}},
+        {"dispatch delay <=0.3 s", 0.010, 0.30, 0.20, 0.30, 0.20, {.25,.25,.25,.25}},
+        {"dispatch delay <=1.0 s", 0.010, 1.00, 0.20, 0.30, 0.20, {.25,.25,.25,.25}},
+        {"servo travel 0.15-0.25 s", 0.010, 0.65, 0.15, 0.25, 0.20, {.25,.25,.25,.25}},
+        {"servo travel 0.25-0.40 s", 0.010, 0.65, 0.25, 0.40, 0.20, {.25,.25,.25,.25}},
+        {"contact offset 0.15 m", 0.010, 0.65, 0.20, 0.30, 0.15, {.25,.25,.25,.25}},
+        {"contact offset 0.25 m", 0.010, 0.65, 0.20, 0.30, 0.25, {.25,.25,.25,.25}},
+        {"mix 50% to S4",       0.010, 0.65, 0.20, 0.30, 0.20, {1/6.,1/6.,1/6.,.5}},
+        {"mix 50% to S1",       0.010, 0.65, 0.20, 0.30, 0.20, {.5,1/6.,1/6.,1/6.}},
+    };
+    for (unsigned q = 0; q < sizeof SC / sizeof SC[0]; q++) {
+        SIGMA_V = SC[q].sig; DELTA_MAX = SC[q].dmax; TAU_LO = SC[q].tlo; TAU_HI = SC[q].thi; C_OFF = SC[q].c;
+        memcpy(MIX, SC[q].mix, sizeof MIX);
+        double lo[2] = {99, 99}, hi[2] = {-99, -99}; int sts[2] = {3, 2};
+        for (int z = 0; z < 2; z++) for (int e = -80; e <= 60; e++) {
+            double eps = e * 0.0025; int x = 0, N = 50000;
+            for (int r = 0; r < N; r++) x += isolated(sts[z], C_OFF, eps, 5.0);
+            if ((double)x / N >= 0.99) { if (eps * 100 < lo[z]) lo[z] = eps * 100; if (eps * 100 > hi[z]) hi[z] = eps * 100; }
+        }
+        double rate[3]; const double TH3[3] = {3.0, 5.0, 8.0};
+        for (int h = 0; h < 3; h++) { rate[h] = 0;
+            for (int m = 0; m <= 60; m++) { double mi = 2.0 + 0.25 * m; long ok = 0; int R = 200, n = 300, x;
+                for (int r = 0; r < R; r++) ok += stream(n, mi, TH3[h], C_OFF, &x);
+                if ((double)ok / (R * n) >= 0.99) { rate[h] = 3600.0 / mi; break; } } }
+        fprintf(f, "%s,%.2f,%.2f,%.2f,%.2f,%.0f,%.0f,%.0f\n", SC[q].name, lo[0], hi[0], lo[1], hi[1], rate[0], rate[1], rate[2]);
+        fflush(f);
     }
     fclose(f);
     return 0;

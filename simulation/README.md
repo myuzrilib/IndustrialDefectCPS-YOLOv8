@@ -1,11 +1,11 @@
 # Monte Carlo timing simulation
 
 Simulates the open-loop actuation timing of the cell (Section 4.3 of the paper) and
-produces the data for Figs. 4 and 5.
+produces the data for Figs. 4 and 5 and Table 3.
 
 ```
 gcc -O3 -o timing_mc timing_mc.c -lm
-./timing_mc .                      # writes sim_A_*.csv, sim_A2_*.csv, sim_B_*.csv, sim_C_*.csv (about 10 s)
+./timing_mc .                      # writes sim_A_*.csv, sim_A2_*.csv, sim_B_*.csv, sim_C_*.csv, sim_D_*.csv (about 30 s)
 python plot_figures.py . .         # writes fig_sim_tolerance.png and fig_sim_hold.png (needs matplotlib, pandas)
 ```
 
@@ -36,6 +36,7 @@ the blade's contact point at `t_c = t0 + (d_i - c) / v`. With the arrival lead
 | `sim_A_speed_error.csv` | Isolated events, `T_hold` = 5 s: probability of deflection vs systematic speed error, per station |
 | `sim_A2_hold_S4.csv` | Isolated events at S4: probability vs speed error for `T_hold` = 3, 5, 8 s |
 | `sim_B_offset_speed_S4.csv` | Isolated events at S4, `T_hold` = 5 s: probability over contact offset and speed error |
+| `sim_D_sensitivity.csv` | Headline results (S4 band at P ≥ 0.99; highest feed rate with ≥ 99% sorted correctly for each hold) with each assumption changed in turn (Table 3) |
 | `sim_C_streams.csv` | Streams of 300 workpieces, 400 runs per point: fraction sorted correctly vs mean feed interval, with trigger cooldown, hold restarts and interception by upstream blades |
 
 The simulation inherits the assumptions of the timing model and has not been validated
