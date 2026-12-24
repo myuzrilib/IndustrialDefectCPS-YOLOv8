@@ -5,7 +5,7 @@ produces the data for Figs. 4 and 5 and Table 3.
 
 ```
 gcc -O3 -o timing_mc timing_mc.c -lm
-./timing_mc .                      # writes sim_A_*.csv, sim_A2_*.csv, sim_B_*.csv, sim_C_*.csv, sim_D_*.csv (about 30 s)
+./timing_mc . latency_results.csv  # writes sim_A_*.csv ... sim_D_*.csv (about 40 s)
 python plot_figures.py . .         # writes fig_sim_tolerance.png and fig_sim_hold.png (needs matplotlib, pandas)
 ```
 
@@ -17,13 +17,22 @@ A command is released at `t_rel = t0 + (d_i - d_off) / v_hat` and the workpiece 
 the blade's contact point at `t_c = t0 + (d_i - c) / v`. With the arrival lead
 `L = t_c - t_rel - delta`, deflection requires `tau_s <= L <= T_hold`.
 
+The dispatch delay `delta` comes from the host loop, which services the command queue
+once per iteration and runs inference in the same loop. A command whose release falls
+inside an inference waits until that inference and the frame save have finished.
+Inference durations are resampled from `latency_results.csv`, measured on the host laptop
+(see `../IndustrialDefectCPS/inference/latency_measurement/`). Isolated events use the
+probability `mean duration / 6 s` that a release falls inside an inference; streams
+simulate the inference windows explicitly, including delayed detection of a workpiece
+that reaches the trigger while an inference runs.
+
 | Quantity | Value |
 |---|---|
 | Belt-speed constant `v_hat` | 0.0467 m/s |
 | Trigger offset `d_off` | 0.30 m |
 | Station distances `d_i` | 0.50, 1.00, 1.50, 2.00 m |
 | Contact offset `c` | 0.20 m unless varied |
-| Dispatch delay `delta` | uniform 0–0.65 s |
+| Dispatch delay `delta` | from the measured inference durations (see above); otherwise uniform within a 0.05 s loop period |
 | Servo travel time `tau_s` | uniform 0.20–0.30 s |
 | Workpiece speed | `v_hat (1 + eps)` with 1% relative scatter per workpiece; `eps` is the systematic error |
 | Workpiece diameter | 70 mm |
