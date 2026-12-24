@@ -9,7 +9,7 @@ Everything needed to rebuild it is in this repository. The image dataset is on Z
 | | |
 |---|---|
 | Perception | USB webcam in an enclosed chamber; YOLOv8s-seg, six trained classes |
-| Inference host | Acer Swift 1 (Pentium Silver N6000), passively cooled, CPU only. Release times are scheduled from the frame's acquisition timestamp, so inference latency is not on the timing path |
+| Inference host | Acer Swift 1 (Pentium Silver N6000), passively cooled, CPU only. Inference plus frame save: median 1.08 s, 95th percentile 1.96 s ([measured](IndustrialDefectCPS/inference/latency_measurement/)). Release times are scheduled from the frame's acquisition timestamp, but the single-threaded loop can delay dispatch by up to one inference |
 | Control | ESP32 over USB serial at 115,200 baud → PCA9685 16-channel PWM controller |
 | Actuation | Four MG995 servos at 0.50, 1.00, 1.50 and 2.00 m from the camera, powered at 6.2 V from a separate adjustable supply |
 | Belt speed | 0.0467 m/s (belt timed over 1 m) |
