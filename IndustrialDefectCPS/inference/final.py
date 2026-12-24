@@ -25,7 +25,7 @@ MIN_GLARE_AREA = 500       # Ukuran minimal pantulan cahaya (agar noise tidak me
 COOLDOWN_TIME = 2.0        # Waktu istirahat setelah trigger
 
 # --- FISIKA KONVEYOR & SERVO ---
-CONVEYOR_SPEED = 0.0467  # m/s, belt timed over 1 m; value used in the 1 Feb 2026 session. Commanded delays scale with this.
+CONVEYOR_SPEED = 0.0467  # m/s, belt timed over 1 m; value used in the demonstration runs. Commanded delays scale with this.
 OFFSET_METERS = 0.30     
 
 DISTANCES = {
@@ -48,12 +48,13 @@ SERVO_SIGNALS = {
 # The trained weights label their classes in Turkish (see data.yaml); the logic
 # below is written against English names. This table bridges the two.
 #
-# The pairings below follow the station assignment recorded in the 1 Feb 2026
-# session log: yari iyi -> station B (1.00 m); curuk and cok kotu -> station D
+# The pairings below follow the station assignment used in the demonstration
+# runs: yari iyi -> station B (1.00 m); curuk and cok kotu -> station D
 # (2.00 m). Verify them against your own cell before running it: a wrong pairing
 # sends a component to the wrong bin silently, which is worse than no detection.
 # "kusur" marks a defect region rather than a quality grade and is not a sorting
-# target, so it maps to None.
+# target, so it maps to None. "0" is an empty placeholder class in the December
+# 2025 YOLOv8n checkpoint used in the demonstration runs; it also maps to None.
 # ---------------------------------------------------------------------------
 CLASS_TRANSLATION = {
     "cok iyi":  "Optimal Quality",
@@ -62,6 +63,7 @@ CLASS_TRANSLATION = {
     "yari iyi": "Moderate Defect",
     "curuk":    "Severe Defect",
     "kusur":    None,
+    "0":        None,
 }
 
 
@@ -264,7 +266,7 @@ try:
                         writer = csv.writer(f)
                         writer.writerow([
                             timestamp_str,
-                            detected_raw,   # model class name, as in the session log and the dashboard
+                            detected_raw,   # model class name, as the dashboard expects
                             cumulative_counts[detected_class],
                             kode,
                             sub_class

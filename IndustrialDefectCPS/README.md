@@ -25,13 +25,17 @@ mkdir -p inference/frames
 
 ### 2. Model weights
 
-`train/best.pt/best.pt` is the checkpoint every reported figure was measured with. Copy it
-beside `inference/final.py`, or point `MODEL_PATH` at it.
+Two checkpoints are provided (see `train/README.md`):
+
+- `train/yolov8n_2025-12-22/best.pt` — the YOLOv8n detector **used in the demonstration
+  runs** and in the paper. Copy it beside `inference/final.py`, or point `MODEL_PATH` at it.
+- `train/best.pt/best.pt` — a later YOLOv8s-seg model (May 2026), trained on the dataset
+  archived on Zenodo. It was not used in the runs and has not been validated on the cell.
 
 > **Class names.** The checkpoint labels its classes in Turkish, while the sorting logic
 > is written against English labels. `final.py` carries a `CLASS_TRANSLATION` table that
 > bridges the two and raises `KeyError` on any unmapped class, so nothing fails silently.
-> The pairings follow the station assignment recorded in the 1 Feb 2026 session log.
+> The pairings follow the station assignment used in the demonstration runs.
 > **Verify them against your own cell before running it** — a wrong pairing
 > sends a component to the wrong bin without raising an error.
 
