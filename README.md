@@ -2,7 +2,8 @@
 
 A conveyor-paced quality-inspection cell that classifies each component with a YOLOv8n
 detector on a passively cooled laptop CPU and deflects it into one of four bins with
-servo-driven arms. Built for about **US$1,610** from commodity parts (itemised in the paper).
+servo-driven arms. The sensing, computing and actuation components cost about **US$610**
+(itemised in the paper); the conveyor was existing laboratory equipment and is not included.
 
 Everything needed to rebuild it is in this repository. The images are on Roboflow Universe
 and Zenodo (see [Dataset](#dataset)).
