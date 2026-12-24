@@ -20,6 +20,7 @@ Everything needed to rebuild it is in this repository. The image dataset is on Z
 
 ```
 hardware/                      printed brackets, drawings, parametric CAD source
+simulation/                    Monte Carlo timing simulation (paper Section 4.3, Figs. 4–5)
 IndustrialDefectCPS/
 ├── Edge PLC/plc_system/       ESP32 firmware
 ├── inference/                 host application and the event log
