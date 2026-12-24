@@ -18,6 +18,8 @@
  * (experiment C) simulate the inference windows explicitly, including the delayed
  * detection of a workpiece that reaches the trigger zone while an inference runs.
  *
+ * Experiment V checks the code against the closed-form limits of Eq. (3).
+ *
  * Usage: timing_mc <outdir> <latency_results.csv>
  */
 #include <math.h>
@@ -218,6 +220,22 @@ int main(int argc, char **argv) {
         fprintf(f, "%s,%.2f,%.2f,%.0f,%.0f,%.0f\n", SC[q].name, lo, hi,
                 rate99(3.0, SC[q].c, 200), rate99(5.0, SC[q].c, 200), rate99(8.0, SC[q].c, 200));
         fflush(f);
+    }
+    fclose(f);
+    /* V: verification against the closed-form limits of Eq. (3): no scatter, no
+       dispatch delay, fixed servo travel time 0.3 s. Run last so that it does not
+       change the random streams of A-D. */
+    snprintf(path, sizeof path, "%s/sim_V_verification.csv", argv[1]); f = fopen(path, "w");
+    fprintf(f, "station,analytic_lo_pct,analytic_hi_pct,sim_lo_pct,sim_hi_pct\n");
+    SIGMA_V = 0; LOOP = 0; LAT_SCALE = 0; TAU_LO = TAU_HI = 0.30; THREADED = 0;
+    for (int i = 0; i < 4; i++) {
+        double c = 0.20, tr = (D[i] - D_OFF) / V_HAT;
+        /* L(eps) = (d-c)/(v_hat (1+eps)) - tr ; tau <= L <= T_hold */
+        double a_lo = (D[i] - c) / (V_HAT * (tr + 5.0)) - 1.0, a_hi = (D[i] - c) / (V_HAT * (tr + 0.30)) - 1.0;
+        double lo = 99, hi = -99;
+        for (int e = -3000; e <= 3000; e++) { double eps = e * 0.0001;
+            if (isolated(i, c, eps, 5.0)) { if (eps < lo) lo = eps; if (eps > hi) hi = eps; } }
+        fprintf(f, "S%d,%.3f,%.3f,%.3f,%.3f\n", i + 1, a_lo * 100, a_hi * 100, lo * 100, hi * 100);
     }
     fclose(f);
     return 0;

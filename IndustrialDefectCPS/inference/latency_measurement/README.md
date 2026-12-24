@@ -20,3 +20,24 @@ Software at the time of measurement: Python 3.12.10, PyTorch 2.7.1 (CPU), Ultral
 recorded. The measurement was made with ordinary background load.
 
 `latency_summary.json` holds the full summary and `latency_results.csv` one row per call.
+
+## Dispatch delay
+
+Measured the same day with `../dispatch_bench.py`, a copy of the main loop of `final.py`
+that replays the frames at the times workpieces would reach the trigger zone (intervals
+uniform in 5–7 s, 30 frames per second, display on) and records when each command would
+have been written to the serial port. Sixty workpieces were run with dispatch in the main
+loop, as in `final.py`, and the same sixty with dispatch in a separate thread that checks
+the queue every 2 ms.
+
+| | Median | 95th percentile | Maximum |
+|---|---|---|---|
+| Main loop (as `final.py`) | 17 ms | 0.33 s | 0.97 s |
+| Separate thread | 1.4 ms | 18 ms | 61 ms |
+
+In the main-loop run, 4 of 55 releases fell inside an inference and waited 0.30, 0.39,
+0.77 and 0.97 s. In the threaded run, the 7 releases that fell inside an inference waited
+at most 2.8 ms. The loop period without inference had a median of 34 ms.
+
+`dispatch_summary.json` holds the summary, `dispatch_results.csv` one row per command and
+`loop_periods.csv` the period of every loop iteration without inference.
