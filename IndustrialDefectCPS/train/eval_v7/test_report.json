@@ -1,0 +1,169 @@
+{
+  "weights": "yolov8n_2025-12-22/best.pt",
+  "coco": "../data/roboflow_v7/test_annotations.coco.json",
+  "images_found": 64,
+  "images_missing": 0,
+  "all": {
+    "images": 64,
+    "instances_per_class": {
+      "curuk": 18,
+      "cok iyi": 17,
+      "cok kotu": 13,
+      "yari iyi": 11,
+      "iyi cig": 11
+    },
+    "all_classes": {
+      "mAP50": 0.9119,
+      "mAP50_95": 0.8388
+    },
+    "five_grades": {
+      "mAP50": 0.9641,
+      "mAP50_95": 0.9024
+    },
+    "per_class": {
+      "cok iyi": {
+        "P": 0.8372,
+        "R": 0.9565,
+        "AP50": 0.9535,
+        "AP50_95": 0.9242
+      },
+      "yari iyi": {
+        "P": 0.8164,
+        "R": 0.8824,
+        "AP50": 0.9077,
+        "AP50_95": 0.8305
+      },
+      "iyi cig": {
+        "P": 0.8936,
+        "R": 1.0,
+        "AP50": 0.9823,
+        "AP50_95": 0.9305
+      },
+      "curuk": {
+        "P": 0.9487,
+        "R": 0.9477,
+        "AP50": 0.9819,
+        "AP50_95": 0.8961
+      },
+      "cok kotu": {
+        "P": 0.9324,
+        "R": 1.0,
+        "AP50": 0.995,
+        "AP50_95": 0.9307
+      },
+      "kusur": {
+        "P": 0.8409,
+        "R": 0.4318,
+        "AP50": 0.5679,
+        "AP50_95": 0.3644
+      },
+      "0": {
+        "P": 0.9544,
+        "R": 1.0,
+        "AP50": 0.995,
+        "AP50_95": 0.995
+      }
+    },
+    "host_decision": {
+      "images_with_one_grade": 40,
+      "correct": 38,
+      "accuracy": 0.95,
+      "confusion": {
+        "cok iyi": {
+          "yari iyi": 2,
+          "cok iyi": 9
+        },
+        "yari iyi": {
+          "yari iyi": 6
+        },
+        "iyi cig": {
+          "iyi cig": 5
+        },
+        "curuk": {
+          "curuk": 11
+        },
+        "cok kotu": {
+          "cok kotu": 7
+        }
+      }
+    }
+  },
+  "video_disjoint": {
+    "images": 43,
+    "instances_per_class": {
+      "curuk": 15,
+      "cok kotu": 12,
+      "cok iyi": 12,
+      "yari iyi": 8,
+      "iyi cig": 8
+    },
+    "all_classes": {
+      "mAP50": 0.9618,
+      "mAP50_95": 0.8942
+    },
+    "five_grades": {
+      "mAP50": 0.9872,
+      "mAP50_95": 0.9481
+    },
+    "per_class": {
+      "cok iyi": {
+        "P": 0.9988,
+        "R": 1.0,
+        "AP50": 0.995,
+        "AP50_95": 0.9646
+      },
+      "yari iyi": {
+        "P": 0.7929,
+        "R": 1.0,
+        "AP50": 0.98,
+        "AP50_95": 0.9448
+      },
+      "iyi cig": {
+        "P": 0.7867,
+        "R": 1.0,
+        "AP50": 0.984,
+        "AP50_95": 0.9623
+      },
+      "curuk": {
+        "P": 0.9092,
+        "R": 0.96,
+        "AP50": 0.9819,
+        "AP50_95": 0.9217
+      },
+      "cok kotu": {
+        "P": 0.925,
+        "R": 1.0,
+        "AP50": 0.995,
+        "AP50_95": 0.947
+      },
+      "kusur": {
+        "P": 0.8298,
+        "R": 0.7654,
+        "AP50": 0.8351,
+        "AP50_95": 0.6249
+      }
+    },
+    "host_decision": {
+      "images_with_one_grade": 37,
+      "correct": 37,
+      "accuracy": 1.0,
+      "confusion": {
+        "cok iyi": {
+          "cok iyi": 8
+        },
+        "yari iyi": {
+          "yari iyi": 6
+        },
+        "iyi cig": {
+          "iyi cig": 5
+        },
+        "curuk": {
+          "curuk": 11
+        },
+        "cok kotu": {
+          "cok kotu": 7
+        }
+      }
+    }
+  }
+}

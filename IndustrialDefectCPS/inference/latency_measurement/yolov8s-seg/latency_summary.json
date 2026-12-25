@@ -1,0 +1,49 @@
+{
+  "date": "2026-12-24 09:58:43",
+  "device_model": "Acer Swift SF114-34",
+  "cpu": "Intel(R) Pentium(R) Silver N6000 @ 1.10GHz",
+  "logical_cpus": 4,
+  "os": "Windows-10-10.0.19044-SP0",
+  "python": "3.12.10",
+  "torch": "2.7.1+cpu",
+  "torch_threads": 3,
+  "cuda_available": false,
+  "ultralytics": "8.3.174",
+  "opencv": "4.12.0",
+  "weights": "C:\\Users\\Professional\\Downloads\\latency_bench\\best.pt",
+  "task": "segment",
+  "frames": 12,
+  "frame_sizes": [
+    "1920x1080"
+  ],
+  "model_load_ms": 751.8039000060526,
+  "first_call_ms": 4947.729700004857,
+  "warmup_calls": 10,
+  "inference": {
+    "n": 200,
+    "mean_ms": 1224.3208590001086,
+    "median_ms": 1063.7850999992224,
+    "p95_ms": 1935.3671849985403,
+    "p99_ms": 4456.486160000493,
+    "max_ms": 5387.95320000645,
+    "min_ms": 949.9874999964959
+  },
+  "frame_save": {
+    "n": 200,
+    "mean_ms": 21.989874499777216,
+    "median_ms": 21.02500000182772,
+    "p95_ms": 25.28436000029615,
+    "p99_ms": 36.61249400378431,
+    "max_ms": 74.17210000130581,
+    "min_ms": 18.592599997646175
+  },
+  "inference_plus_save": {
+    "n": 200,
+    "mean_ms": 1246.3107334998858,
+    "median_ms": 1084.8824000022432,
+    "p95_ms": 1958.2423300009398,
+    "p99_ms": 4480.729538001395,
+    "max_ms": 5413.432500005001,
+    "min_ms": 971.2948999949731
+  }
+}

@@ -1,0 +1,12 @@
+scenario,S4_lo_pct,S4_hi_pct,rate99_T3,rate99_T5,rate99_T8
+baseline,-4.50,0.75,655,626,411
+speed scatter 0.5%,-5.75,1.25,686,626,424
+speed scatter 2%,-2.00,-1.00,0,465,389
+inference 0.5x measured,-4.50,2.25,900,686,450
+inference 1.5x measured,-4.50,-1.25,225,369,360
+loop period 0.1 s,-4.50,0.75,655,626,411
+servo travel 0.25-0.40 s,-4.50,0.50,655,533,411
+contact offset 0.15 m,-2.00,3.50,0,686,465
+contact offset 0.25 m,-7.25,-2.25,369,369,369
+mix 50% to S4,-4.50,0.75,465,554,389
+dispatch in separate thread,-4.50,2.75,900,720,450
