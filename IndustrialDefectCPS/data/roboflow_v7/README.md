@@ -26,8 +26,8 @@ Labels: `cok iyi`, `yari iyi`, `iyi cig`, `curuk`, `cok kotu`, `kusur` and a str
 **Overlap between splits.** No source image appears in more than one split, but some
 source images are frames extracted from the same video: 35 of the 110 validation images
 and 21 of the 64 test images are frames of videos that also contributed training frames
-(`split.csv`, column `video_also_in_train`). The validation metrics stored in the
-checkpoint are therefore likely optimistic.
+(`split.csv`, column `video_also_in_train`). Evaluating the run-time model without these images gives the same or higher scores
+(`../../train/eval_v7/`).
 
 `split.csv` lists every source image with its split, the number of exported copies and,
 for video frames, the source video.

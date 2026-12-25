@@ -19,8 +19,8 @@ runs.
 
 The validation figures are the `train_metrics` stored in each checkpoint, so anyone can
 read them back with `torch.load(path, weights_only=False)["train_metrics"]`.
-For the YOLOv8n checkpoint they are likely optimistic: a third of its validation images are
-frames of videos that also supplied training frames (`../data/roboflow_v7/README.md`).
+For the YOLOv8n checkpoint, a re-evaluation on the validation and test splits, including
+the images that share no video with training, is in [`eval_v7/`](eval_v7/) (`eval_split.py`).
 
 **How the run-time model was identified.** The host saves the frame that triggered each
 classification, with the predicted class in the file name, and the frame it saves is the

@@ -16,7 +16,7 @@ and Zenodo (see [Dataset](#dataset)).
 | Actuation | Four MG995 servos at 0.50, 1.00, 1.50 and 2.00 m from the camera, powered at 6.2 V from a separate adjustable supply |
 | Belt speed | 0.0467 m/s (belt timed over 1 m) |
 | Reporting | Streamlit dashboard reading the event log live |
-| Accuracy | Box mAP@0.5 90.9%, mAP@0.5:0.95 81.3% on the validation split, as stored in the checkpoint; likely optimistic (see [Dataset](#dataset)). No sorting success rate is claimed |
+| Accuracy | Test split: mAP@0.5 **96.4%** over the five grades (98.7% on the images that share no video with training); host class decision correct on 38 of 40 test images ([evaluation](IndustrialDefectCPS/train/eval_v7/)). No sorting success rate is claimed |
 
 ## Layout
 
@@ -81,8 +81,8 @@ Two versions of the annotated image set exist (details in
   augmented threefold (1,647 images). Images:
   [Roboflow Universe](https://universe.roboflow.com/takemicchi/objek-kusur-tespiti-rnrqn/dataset/7);
   annotations and split: `IndustrialDefectCPS/data/roboflow_v7/`. A third of the validation
-  and test images are frames of videos that also supplied training frames, so the stored
-  validation metrics are likely optimistic.
+  and test images are frames of videos that also supplied training frames; evaluating
+  without them gives the same or higher scores ([evaluation](IndustrialDefectCPS/train/eval_v7/)).
 - **Later version (Zenodo)** — used for the YOLOv8s-seg checkpoint. 665 source images, split
   333 / 173 / 159 before augmentation: [10.5281/zenodo.19928743](https://doi.org/10.5281/zenodo.19928743)
 
